@@ -1573,3 +1573,48 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+
+
+-- ------------------------------------------------------------------------------
+-- STEP 14: Facilities > Lab Facilities (sections with tags + multiple images)
+--   lab_facilities        : one section (title, tags, description)
+--   tags                  : comma-separated list, shown as yellow chips
+--   lab_facility_images   : photos of a section, files inside images/facilities/lab/
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `lab_facilities` (
+  `id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(255) NOT NULL,
+  `tags` VARCHAR(1000) NOT NULL DEFAULT '',
+  `description` TEXT NULL,
+  `display_order` INT(11) NOT NULL DEFAULT 0,
+  `status` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_lab_facilities_order` (`status`, `display_order`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `lab_facility_images` (
+  `id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+  `lab_facility_id` INT(11) UNSIGNED NOT NULL,
+  `image` VARCHAR(255) NOT NULL,
+  `display_order` INT(11) NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_lab_facility_images_parent` (`lab_facility_id`, `display_order`),
+  CONSTRAINT `fk_lab_facility_images_parent` FOREIGN KEY (`lab_facility_id`)
+    REFERENCES `lab_facilities` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Sample data (edit/replace from Admin > Facilities > Lab Facilities)
+-- Copy images/facilities/lab/sample-*.png to the server too.
+INSERT INTO `lab_facilities` (`id`, `title`, `tags`, `description`, `display_order`, `status`) VALUES
+(1, 'Thin film deposition', 'Sputter, CVD, Spin coater', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 1, 1),
+(2, 'Device fabrication', '', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 2, 1),
+(3, 'Characterization', 'UV spectroscopy, Raman Spectroscopy', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 3, 1),
+(4, 'Semiconductor analyzer', '', 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 4, 1);
+
+INSERT INTO `lab_facility_images` (`lab_facility_id`, `image`, `display_order`) VALUES
+(1, 'sample-sputter.png', 1),
+(2, 'sample-glovebox.png', 1),
+(2, 'sample-chamber.png', 2);

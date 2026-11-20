@@ -58,6 +58,7 @@ $navHasCareers = array_sum($navCareerCounts) > 0;
 // Dynamic check: only show Facilities pages that have active entries (facilities.status = 1)
 $navFacilityCounts = [
     'central' => 0,
+    'lab'     => 0,
 ];
 
 try {
@@ -74,6 +75,12 @@ try {
     }
 } catch (Exception $e) {
     $navFacilityCounts['central'] = 0;   // table not created yet -> hide menu
+}
+
+try {
+    $navFacilityCounts['lab'] = (int)$pdo->query("SELECT COUNT(*) FROM lab_facilities WHERE status = 1")->fetchColumn();
+} catch (Exception $e) {
+    $navFacilityCounts['lab'] = 0;       // table not created yet -> hide menu item
 }
 
 $navHasFacilities = array_sum($navFacilityCounts) > 0;
@@ -249,6 +256,9 @@ $navHasFacilities = array_sum($navFacilityCounts) > 0;
                             <ul class="dropdown-menu">
                                 <?php if (!empty($navFacilityCounts['central'])): ?>
                                     <li><a class="dropdown-item" href="central-facilities.php">Central Facilities</a></li>
+                                <?php endif; ?>
+                                <?php if (!empty($navFacilityCounts['lab'])): ?>
+                                    <li><a class="dropdown-item" href="lab-facilities.php">Lab Facilities</a></li>
                                 <?php endif; ?>
                             </ul>
                         </li>
@@ -426,6 +436,9 @@ $navHasFacilities = array_sum($navFacilityCounts) > 0;
                     <div class="collapse" id="facilitiesMenu">
                         <?php if (!empty($navFacilityCounts['central'])): ?>
                             <a href="central-facilities.php" class="mobile-sub">Central Facilities</a>
+                        <?php endif; ?>
+                        <?php if (!empty($navFacilityCounts['lab'])): ?>
+                            <a href="lab-facilities.php" class="mobile-sub">Lab Facilities</a>
                         <?php endif; ?>
                     </div>
                 </li>

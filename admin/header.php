@@ -49,6 +49,7 @@ $navigation = [
 
     'Facilities' => [
         'central_facilities.php' => 'Central Facilities',
+        'lab_facilities.php'     => 'Lab Facilities',
     ],
 
     'Careers' => [
