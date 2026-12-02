@@ -188,8 +188,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $stmt = $pdo->prepare("
                 INSERT INTO faculty
-                (name, image, department, designation, email, personal_page, cluster_id, top_order, coordinator_role, coordinator_programme, coordinator_order, page_type, office, phone)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                (name, image, department, designation, email, personal_page, cluster_id, top_order, coordinator_role, coordinator_programme, coordinator_order, page_type, office, phone,
+                 about1, resrch, award, curcourse, precourse, publication, otherinfo, crstaught, admnres, prfsnmem, journal, conference, patent, books, student, Experience)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                 '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '')
             ");
 
             $stmt->execute([

@@ -121,8 +121,10 @@ if ($action === 'save_coordinator') {
 
         $insStmt = $pdo->prepare("
             INSERT INTO faculty
-            (name, image, department, designation, email, cluster_id, status, coordinator_role, coordinator_programme, coordinator_order)
-            VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?)
+            (name, image, department, designation, email, cluster_id, status, coordinator_role, coordinator_programme, coordinator_order,
+             about1, resrch, award, curcourse, precourse, publication, otherinfo, crstaught, admnres, prfsnmem, journal, conference, patent, books, student, Experience)
+            VALUES (?, ?, ?, ?, ?, ?, 1, ?, ?, ?,
+             '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '')
         ");
         $insStmt->execute([
             $name,
